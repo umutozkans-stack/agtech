@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgTech Mühendislik | Endüstriyel Tarım Otomasyonu & IoT</title>
+    <!-- Tailwind CSS ve FontAwesome İkonları -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0B132B; }
+        .tech-gradient { background: linear-gradient(135deg, #1C2541 0%, #0B132B 100%); }
+        .accent-color { color: #48CAE4; }
+        .btn-primary { background: linear-gradient(90deg, #00B4D8 0%, #0077B6 100%); }
+	    </style>
+</head>
+<body class="text-gray-200">
+
+    <!-- HERO SECTION -->
+    <header class="tech-gradient min-h-screen flex flex-col justify-between border-b border-gray-800">
+        <!-- Navigation -->
+       <nav class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center w-full relative z-5xl">
+    <div class="text-2xl font-bold tracking-wider text-white flex items-center gap-2">
+        <i class="fa-solid fa-microchip text-cyan-400"></i> AGTECH<span class="text-cyan-400">ENG</span>
+    </div>
+    
+    <div class="hidden md:flex gap-8 font-medium items-center">
+        
+        <div class="relative group py-2">
+            <button class="text-gray-200 group-hover:text-cyan-400 transition flex items-center gap-1.5 focus:outline-none">
+                Çözümlerimiz 
+                <i class="fa-solid fa-chevron-down text-xs transition-transform duration-300 group-hover:rotate-180"></i>
+            </button>
+            
+            <div class="absolute left-0 mt-2 w-56 bg-[#1C2541] border border-slate-800 rounded-xl shadow-2xl opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300 overflow-hidden">
+                <div class="py-2 bg-gradient-to-b from-[#1C2541] to-[#0B132B]">
+                    <a href="yabanmersini_izleme.html" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800/60 text-sm text-gray-300 hover:text-cyan-400 transition">
+                        <div class="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400"><i class="fa-solid fa-seedling text-xs"></i></div>
+                        <div>
+                            <span class="block font-semibold">Yaban Mersini</span>
+                            <span class="text-[10px] text-slate-400 block">Otonom pH & Nem Dengesi</span>
+                        </div>
+                    </a>
+                    <a href="#cozum-ceviz" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800/60 text-sm text-gray-300 hover:text-amber-400 transition border-t border-slate-800/40">
+                        <div class="w-7 h-7 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-400"><i class="fa-solid fa-tree text-xs"></i></div>
+                        <div>
+                            <span class="block font-semibold">Ceviz</span>
+                            <span class="text-[10px] text-slate-400 block">Derin Kök Nem Takibi</span>
+                        </div>
+                    </a>
+                    <a href="#cozum-celtik" class="flex items-center gap-3 px-4 py-3 hover:bg-slate-800/60 text-sm text-gray-300 hover:text-emerald-400 transition border-t border-slate-800/40">
+                        <div class="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400"><i class="fa-solid fa-water text-xs"></i></div>
+                        <div>
+                            <span class="block font-semibold">Çeltik (Pirinç)</span>
+                            <span class="text-[10px] text-slate-400 block">Su Seviyesi & Pompa Kontrolü</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <a href="#mimari" class="hover:text-cyan-400 transition py-2">Sistem Mimarisi</a>
+        <a href="#neden-biz" class="hover:text-cyan-400 transition py-2">Neden Biz?</a>
+        <a href="#teknik" class="hover:text-cyan-400 transition py-2">Teknik Tablo</a>
+    </div>
+    
+    <a href="#iletisim" class="btn-primary text-white px-5 py-2 rounded-lg font-semibold shadow-lg hover:opacity-90 transition text-sm">Proje Başlat</a>
+</nav>
+        <!-- Hero Content -->
+             <div class="max-w-5xl mx-auto px-6 text-center py-20 my-auto">
+                      <h1 class="text-4xl md:text-6xl font-extrabold text-white mt-6 leading-tight">
+                Mühendislik Hassasiyetini <br><span class="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Toprağın Bereketine Dönüştürüyoruz</span>
+            </h1>
+            <p class="mt-6 text-lg text-gray-400 max-w-2xl mx-auto">
+                Büyük ölçekli yaban mersini (blueberry) yatırımlarından endüstriyel tarım arazilerine kadar; kablosuz LoRaWAN ağı ve otonom fertigasyon (gübreleme) sistemleri geliştiriyoruz. Prototiplerle değil, sahada test edilmiş mühendislik mimarisiyle çalışıyoruz.
+            </p>
+            <div class="mt-10 flex flex-wrap justify-center gap-4">
+                <a href="#cozumler" class="btn-primary text-white px-8 py-3 rounded-lg font-bold shadow-xl hover:translate-y-[-2px] transition">Çözümlerimizi İnceleyin</a>
+                <a href="#iletisim" class="border border-gray-700 hover:border-cyan-400 text-white px-8 py-3 rounded-lg font-bold transition">Teknik Toplantı Alın</a>
+            </div>
+        </div>
+    </div>
+</div>
+           
+        </div>
+
+        <!-- Hero Badge Grid -->
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-4 w-full py-8 border-t border-gray-800/60 bg-black/20">
+            <div class="text-center"><p class="text-2xl font-bold text-white">0%</p><p class="text-xs text-gray-500">Kablo Maliyeti (LoRaWAN)</p></div>
+            <div class="text-center"><p class="text-2xl font-bold text-emerald-400">4.5 - 5.2</p><p class="text-xs text-gray-500">Otonom Sabit pH Hedefi</p></div>
+            <div class="text-center"><p class="text-2xl font-bold text-white">5+ Yıl</p><p class="text-xs text-gray-500">Sensör Düğüm Pil Ömrü</p></div>
+            <div class="text-center"><p class="text-2xl font-bold text-cyan-400">15 KM</p><p class="text-xs text-gray-500">Kablosuz İletişim Menzili</p></div>
+        </div>
+    </header>
+
+    <!-- UÇTAN UCA MİMARİ / INTERAKTIF AKIŞ -->
+    <section id="mimari" class="py-24 bg-[#0F1C3F]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-3xl md:text-4xl font-bold text-white">Uçtan Uca Akıllı Tarım Mimarisi</h2>
+                <p class="text-gray-400 mt-4">250 Dönüm Yaban Mersini Tesisi Örneğinde Geliştirdiğimiz Endüstriyel Ekosistem</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Katman 1 -->
+                <div class="bg-[#1C2541] p-8 rounded-xl border border-gray-800 hover:border-cyan-500/50 transition group">
+                    <div class="w-12 h-12 rounded-lg bg-cyan-950 flex items-center justify-center text-cyan-400 text-xl font-bold mb-6 group-hover:bg-cyan-400 group-hover:text-black transition">01</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Veri Toplama Katmanı</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Tarlanın kritik noktalarında çok seviyeli toprak nemi (10-20-40cm), kök bölgesi pH, EC ve don riski sensörleri ile anlık verileri hatasız topluyoruz.</p>
+                </div>
+                <!-- Katman 2 -->
+                <div class="bg-[#1C2541] p-8 rounded-xl border border-gray-800 hover:border-emerald-500/50 transition group">
+                    <div class="w-12 h-12 rounded-lg bg-emerald-950 flex items-center justify-center text-emerald-400 text-xl font-bold mb-6 group-hover:bg-emerald-400 group-hover:text-black transition">02</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Haberleşme Katmanı</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Hücresel ağın olmadığı arazilerde dahi pille 5+ yıl çalışan LoRaWAN kablosuz düğümlerimiz ile verileri 15 km çapa kadar güvenle aktarıyoruz.</p>
+                </div>
+                <!-- Katman 3 -->
+                <div class="bg-[#1C2541] p-8 rounded-xl border border-gray-800 hover:border-purple-500/50 transition group">
+                    <div class="w-12 h-12 rounded-lg bg-purple-950 flex items-center justify-center text-purple-400 text-xl font-bold mb-6 group-hover:bg-purple-400 group-hover:text-black transition">03</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Karar & Bulut Yazılımı</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Geliştirdiğimiz yazılımla ham veriyi anlamlandırıyoruz. Don riskinde, hat tıkanmasında veya ani kurulukta cebinize anlık bildirim ve alarm gönderiyoruz.</p>
+                </div>
+                <!-- Katman 4 -->
+                <div class="bg-[#1C2541] p-8 rounded-xl border border-gray-800 hover:border-amber-500/50 transition group">
+                    <div class="w-12 h-12 rounded-lg bg-amber-950 flex items-center justify-center text-amber-400 text-xl font-bold mb-6 group-hover:bg-amber-400 group-hover:text-black transition">04</div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Otonom Aktivasyon</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Sistem sadece izlemez; karar verir. Hidrolik vanaları kablosuz tetikler, fertigasyon odasındaki asit dozajını ve gübre reçetesini otonom yönetir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEDEN BİZ / MÜHENDİSLİK VURGUSU -->
+    <section id="neden-biz" class="py-24 max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+        <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Biz Kimiz?</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Mühendislik Disipliniyle Toprağa Şekil Veriyoruz</h2>
+            <p class="text-gray-400 mt-6 leading-relaxed">
+                Biz, geleneksel tarım yöntemlerinin getirdiği yüksek maliyetleri, riskleri ve kayıpları, **Mühendislik** perspektifiyle çözen teknoloji odakli bir ekibiz. 
+            </p>
+            <p class="text-gray-400 mt-4 leading-relaxed">
+                Tarımda dijitalleşmenin sadece internetten bir grafiğe bakmak olmadığını; asıl katma değerin **endüstriyel kararlılıkta çalışan donanım, optimize edilmiş gömülü yazılım ve hatasız otomasyon** olduğunu biliyoruz. Çiftçinin dilinden anlıyor, mühendislik vizyonuyla üretiyoruz.
+            </p>
+            <div class="mt-8 space-y-4">
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                    <p class="text-sm text-gray-300 font-semibold">Gelişmiş Latch (Darbeli) Solenoid kontrolü ile sıfır enerji israfı</p>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-emerald-400 mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                    <p class="text-sm text-gray-300 font-semibold">Tuzluluk ve toprak türünden etkilenmeyen endüstriyel TDR/FDR sensörler</p>
+                </div>
+            </div>
+        </div>
+        <div class="bg-[#1C2541] p-8 rounded-2xl border border-gray-800 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl"></div>
+            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-gears text-cyan-400"></i> AgTech Proje Yönetim Kaslarımız
+            </h3>
+            <blockquote class="border-l-4 border-cyan-400 pl-4 py-2 italic text-gray-400 text-sm mb-6">
+                "Büyük yatırımlarda hata payı sıfırdır. Yaban mersini gibi kökü hassas bitkilerde pH'taki 0.5'lik sapma dahi rekolteyi doğrudan etkiler. Bu yüzden laboratuvar hassasiyetinde saha kontrolü sunuyoruz."
+            </blockquote>
+            <div class="space-y-4">
+                <div>
+                    <div class="flex justify-between text-xs text-gray-400 mb-1"><span>Donanım & Gömülü Yazılım Kararlılığı</span><span>100%</span></div>
+                    <div class="w-full bg-gray-900 h-2 rounded-full"><div class="bg-cyan-400 h-2 rounded-full w-full"></div></div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs text-gray-400 mb-1"><span>LoRaWAN Ağ Entegrasyonu ve Sinyal Gücü</span><span>98%</span></div>
+                    <div class="w-full bg-gray-900 h-2 rounded-full"><div class="bg-emerald-400 h-2 rounded-full w-[98%]"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEKNİK ÖZELLİKLER TABLOSU -->
+    <section id="teknik" class="py-24 bg-[#0F1C3F]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold text-white">Yatırımcı Odaklı Teknik Altyapı</h2>
+                <p class="text-gray-400 mt-2">Geliştirdiğimiz teknolojilerin ticari ve tarımsal karşılığı</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-gray-800">
+                <table class="w-full text-left border-collapse bg-[#1C2541]">
+                    <thead>
+                        <tr class="border-b border-gray-800 bg-black/30">
+                            <th class="p-5 text-sm font-bold text-cyan-400 tracking-wider">Donanım ve Altyapı Özelliğimiz</th>
+                            <th class="p-5 text-sm font-bold text-emerald-400 tracking-wider">Yatırımcıya Sağladığı Ticari Fayda</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-800 text-sm text-gray-300">
+                        <tr class="hover:bg-black/10 transition">
+                            <td class="p-5 font-semibold text-white">LoRaWAN & LPWAN Mimari</td>
+                            <td class="p-5">Sıfır kablolama maliyete, tarlada kablo kopma veya yıldırım düşme riskine karşı %100 fiziksel koruma.</td>
+                        </tr>
+                        <tr class="hover:bg-black/10 transition">
+                            <td class="p-5 font-semibold text-white">Latch (Darbeli) Solenoid Kontrolü</td>
+                            <td class="p-5">Vana kontrolörlerinin enerji tüketimini minimumda tutarak pahalı solar panel veya büyük akü maliyetini yok etme.</td>
+                        </tr>
+                        <tr class="hover:bg-black/10 transition">
+                            <td class="p-5 font-semibold text-white">FDR / TDR Tabanlı Toprak Probları</td>
+                            <td class="p-5">Toprak türünden bağımsız, tuzluluktan etkilenmeyen, kök bölgesinde %99 doğru nem ve EC haritalandırma.</td>
+                        </tr>
+                        <tr class="hover:bg-black/10 transition">
+                            <td class="p-5 font-semibold text-white">Geri Beslemeli (Feedback) Vana Kontrolü</td>
+                            <td class="p-5">Patlayan boruları, tıkanan veya açık kalan vanaları anında uzaktan tespit ederek ürün kaybını ve su israfını önleme.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- İLETİŞİM / TEKNİK TALEP FORMU -->
+    <section id="iletisim" class="py-24 max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold text-white">Araziniz İçin Mühendislik Etüdü Başlatın</h2>
+        <p class="text-gray-400 mt-4 max-w-xl mx-auto">Toprağınızın büyüklüğü veya yetiştireceğiniz ürün ne olursa olsun, endüstriyel IoT ve fertigasyon altyapımızı kurmak için bizimle iletişime geçin.</p>
+        
+        <form class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4 text-left bg-[#1C2541] p-8 rounded-xl border border-gray-800 shadow-2xl">
+            <div>
+                <label class="text-xs font-semibold text-gray-400 block mb-2">Adınız / Kurumsal Firma Adı</label>
+                <input type="text" placeholder="Örn: Repar Otomotiv" class="w-full bg-[#0B132B] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-semibold text-gray-400 block mb-2">E-Posta Adresiniz</label>
+                <input type="email" placeholder="isim@firma.com" class="w-full bg-[#0B132B] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400 text-sm">
+            </div>
+            <div class="md:col-span-2">
+                <label class="text-xs font-semibold text-gray-400 block mb-2">Proje Alanı ve Detayları (Ürün Türü, Dönüm)</label>
+                <textarea rows="4" placeholder="İpsala'da 250 dönüm yaban mersini alanında LoRaWAN vana kontrolü..." class="w-full bg-[#0B132B] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-cyan-400 text-sm"></textarea>
+            </div>
+            <div class="md:col-span-2 text-center mt-2">
+                <button type="submit" class="btn-primary text-white w-full py-3 rounded-lg font-bold shadow-lg hover:opacity-90 transition">Teknik Analiz İsteyin</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-800/80 py-8 text-center text-xs text-gray-500 bg-black/10">
+        <p>&copy; 2026 AGTECHENG Mühendislik Çözümleri. Tüm Hakları Saklıdır. Designed by Engineers.</p>
+    </footer>
+
+</body>
+</html>

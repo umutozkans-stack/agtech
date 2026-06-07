@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaban Mersini IoT ve Otonom Kontrol Çözümleri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); }
+        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; }
+        /* Sinyal animasyonu */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); opacity: 0.4; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .signal-glow { animation: pulse-soft 3xl infinite; }
+    </style>
+</head>
+<body>
+
+    <section class="gradient-bg text-white py-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <div class="lg:col-span-5">
+                <span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Otonom Geribildirim (Closed-Loop) Teknolojisi</span>
+                <h1 class="text-4xl font-bold mt-4 leading-tight">Yaban Mersini Yatırımında <br><span class="text-emerald-400">Sıfır Risk, Maksimum Verim</span></h1>
+                <p class="text-gray-300 mt-6 text-base leading-relaxed">
+                    Yaban mersini kökleri hassas ve hata kabul etmeyen bir bitkidir. Geliştirdiğimiz kapalı devre otomasyon mimarisi, sahadan aldığı canlı verileri merkeze iletir, yapay zeka ile işler ve tarlanıza anında otonom müdahale eder. İnsan hatası elenir, geriye sadece **en yüksek rekolte** kalır.
+                </p>
+                <div class="mt-8">
+                    <a href="#faydalar" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition inline-block">Sistem Nasıl Çalışır?</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 bg-white/5 border border-white/10 p-6 md:p-8 rounded-3xl backdrop-blur-sm relative">
+                <div class="absolute -top-3 left-6 bg-cyan-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-md uppercase tracking-wider">Sistem Çalışma Prensibi</div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+                    
+                    <div class="bg-slate-900/60 p-5 rounded-2xl border border-blue-500/30 text-center relative">
+                        <div class="w-12 h-12 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">1. SAHA VE YABAN MERSİNİ</h4>
+                        <p class="text-xs text-gray-400 mt-2">Sensörler kök bölgesindeki anlık pH, EC (tuzluluk) ve 3 katmanlı nem verilerini 7/24 okur.</p>
+                        <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 text-cyan-400 z-20"><i class="fa-solid fa-chevron-right text-lg"></i></div>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-5 rounded-2xl border border-purple-500/30 text-center relative">
+                        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-tower-cell"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">2. KABLOSUZ MERKEZ & BULUT</h4>
+                        <p class="text-xs text-gray-400 mt-2">LoRaWAN istasyonu verileri kilometrelere uzanan kablosuz ağla toplar ve bulut yazılımına iletir.</p>
+                        <div class="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 text-cyan-400 z-20"><i class="fa-solid fa-chevron-right text-lg"></i></div>
+                    </div>
+
+                    <div class="bg-slate-900/60 p-5 rounded-2xl border border-emerald-500/30 text-center relative">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+                            <i class="fa-solid fa-sliders"></i>
+                        </div>
+                        <h4 class="text-sm font-bold text-white">3. GERİBİLDİRİM & AKSİYON</h4>
+                        <p class="text-xs text-gray-400 mt-2">Yazılım kararına göre fertigasyon ünitesi asit ve gübreyi otonom dozajlar, vanaları tetikler.</p>
+                    </div>
+
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 bg-emerald-950/30 p-4 rounded-xl border border-emerald-800/30">
+                    <div class="flex items-center gap-3 text-left">
+                        <div class="w-8 h-8 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center font-bold text-sm shrink-0">R</div>
+                        <div>
+                            <h5 class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Kesintisiz Geri Besleme Döngüsü</h5>
+                            <p class="text-[11px] text-gray-400">Sistem sürekli ölçer, düzeltir ve bitkiyi ideal büyüme evresinde kilitler.</p>
+                        </div>
+                    </div>
+                    <div class="text-center md:text-right shrink-0">
+                        <span class="text-xs text-gray-400 block uppercase">Nihai Sonuç</span>
+                        <span class="text-lg font-bold text-white flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-dots text-emerald-400"></i> %100 Maksimum Verim</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="faydalar" class="py-20 max-w-6xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-slate-900">Bu Sistem Size Ne Kazandırır?</h2>
+            <p class="text-slate-500 mt-3">Geleneksel tarımı bırakın, endüstriyel ve garantili üretim modeline geçin.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-2xl mb-6"><i class="fa-solid fa-chart-line"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Maksimum Rekolte ve Kalite</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">Bitkinin tam kök bölgesindeki pH ve nem oranını sürekli ideal değerde (pH 4.5-5.2) tutarak, meyvelerin standart boyda, dolgun ve yüksek aromalı olmasını sağlıyoruz. Bu, doğrudan yüksek satış fiyatı demektir.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-6"><i class="fa-solid fa-droplet-slash"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">%40'a Varan Su ve Gübre Tasarrufu</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">Toprağın ihtiyacı kadar sulama ve fertigasyon yapıldığından, boşa akan su ve gübre israfını önlersiniz. Gübre fiyatlarının yükseldiği dönemde maliyetlerinizi kalıcı olarak düşürür.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 card-hover">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-2xl mb-6"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="text-xl font-bold text-slate-800 mb-3">Sıfır Don ve Kuruma Riski</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">Ani ilkbahar donları tüm çiçeği ve yatırımı yok edebilir. IoT erken uyarı sistemimiz don riskini (0°C kritik eşik) dakikalar önce size bildirir ve varsa don koruma sisteminizi otomatik çalıştırır.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-slate-900 text-white py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl font-bold">Neleri Ölçüyor ve Kontrol Ediyoruz?</h2>
+                <p class="text-gray-400 mt-2">Tarlanızda insan gözünün göremediği her şeyi dijital olarak yönetiyoruz.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="bg-slate-800/50 p-8 rounded-2xl border border-gray-800 text-center relative py-16">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-5">
+                        <i class="fa-solid fa-network-wired text-[200px]"></i>
+                    </div>
+                    <i class="fa-solid fa-microchip text-6xl text-cyan-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Donanım Haritası</h3>
+                    <p class="text-sm text-gray-400 max-w-xs mx-auto mb-6">Buraya saha içi IoT düğümlerinizin, valf kontrol kutularınızın ve Gateway donanımlarınızın teknik çizim veya ürün fotoğraflarını yerleştirebilirsiniz.</p>
+                    <span class="inline-block border border-cyan-500/30 text-cyan-400 text-xs font-mono px-3 py-1 rounded bg-cyan-950/40">[Önerilen Boyut: 800x600px - Ürün Görseli]</span>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-flask"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Toprak pH ve Tuzluluk (EC) Ölçümü</h3>
+                            <p class="text-sm text-gray-400 mt-1">Yaban mersini kökünün asitliğini anlık izliyoruz. Toprak kireçlendiği veya tuzlandığı an sistem alarm verir ve asit enjeksiyonu ile dengeyi otomatik korur.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-layer-group"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">3 Katmanlı Kök Nemi Takibi</h3>
+                            <p class="text-sm text-gray-400 mt-1">10, 20 ve 40 cm derinliklerde suyun hareketini izliyoruz. Saçak köklerin kurumasını önlerken, fazla sulamadan kaynaklanan kök çürümesi riskini ortadan kaldırıyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-toggle-on"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Kablosuz Otomatik Vana Kontrolü</h3>
+                            <p class="text-sm text-gray-400 mt-1">250 dönümlük arazide vanaları açıp kapatmak için işçi çalıştırmanıza gerek kalmaz. Sensörlerden gelen veriye göre LoRaWAN kablosuz vanalar otonom olarak açılır ve kapanır.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Damlama Hattı Basınç ve Tıkanıklık Takibi</h3>
+                            <p class="text-sm text-gray-400 mt-1">Borularda patlama, sızıntı veya kireçten kaynaklı tıkanma olduğunda sistem su akış hızından bunu anlar ve cep telefonunuza nokta atışı konum bildirir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white px-6">
+        <div class="max-w-5xl mx-auto text-center">
+            <span class="text-xs font-bold text-blue-600 bg-blue-50 px-4 py-2 rounded-full uppercase tracking-wider">Kolay Kullanım</span>
+            <h2 class="text-3xl font-bold text-slate-900 mt-4">Tarlanız Dünyanın Her Yerinden Cebinizde</h2>
+            <p class="text-slate-500 mt-2 max-w-xl mx-auto">Sizin için her şeyi tek bir tuşla yönetebileceğiniz Türkçe mobil ve web arayüzü sunuyoruz.</p>
+            
+            <div class="mt-12 bg-slate-100 p-8 rounded-3xl border border-slate-200 max-w-4xl mx-auto py-16 text-center shadow-inner relative">
+               <!-- YAZILIM / KONTROL PANELİ CANLI SİMÜLASYONU -->
+<div class="mt-12 bg-[#0F172A] p-4 md:p-6 rounded-3xl border border-slate-800 max-w-5xl mx-auto shadow-2xl text-left">
+    
+    <!-- Üst Bar: Panel Başlığı ve Durum İndikatörleri -->
+    <div class="flex flex-wrap justify-between items-center border-b border-slate-800 pb-4 mb-6 gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+            <h3 class="text-white font-semibold text-sm md:text-base flex items-center gap-2">
+                <i class="fa-solid fa-desktop text-cyan-400"></i> AGTECH-CLOUD v1.4 <span class="text-xs text-slate-500 font-normal">| Canlı İzleme</span>
+            </h3>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+            <span class="bg-slate-800 px-3 py-1.5 rounded-lg text-gray-300 border border-slate-700">
+                <i class="fa-solid fa-location-dot text-red-400 mr-1"></i> Edirne / İpsala Tesisi
+            </span>
+            <span class="bg-cyan-950 text-cyan-400 px-3 py-1.5 rounded-lg border border-cyan-800/50 font-mono">
+                Ağ Durumu: LoRaWAN OK
+            </span>
+        </div>
+    </div>
+
+    <!-- Ana Grid: Metrik Kartları -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        
+        <!-- Kart 1: pH -->
+        <div class="bg-[#1E293B]/60 p-4 rounded-xl border border-slate-800 relative overflow-hidden">
+            <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Kök Bölgesi pH</span>
+            <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl md:text-3xl font-bold text-emerald-400 font-mono">4.85</span>
+                <span class="text-xs text-slate-500">Hedef: 4.5-5.2</span>
+            </div>
+            <div class="mt-2 text-[11px] text-emerald-500/90 flex items-center gap-1">
+                <i class="fa-solid fa-circle-check"></i> Durum: Stabil (Döngü Aktif)
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-emerald-500/30"></div>
+        </div>
+
+        <!-- Kart 2: Toprak Nemi -->
+        <div class="bg-[#1E293B]/60 p-4 rounded-xl border border-slate-800 relative overflow-hidden">
+            <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Ortalama Kök Nemi</span>
+            <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl md:text-3xl font-bold text-cyan-400 font-mono">%24.2</span>
+                <span class="text-xs text-slate-500">VWC (20cm)</span>
+            </div>
+            <div class="mt-2 text-[11px] text-cyan-400 flex items-center gap-1">
+                <i class="fa-solid fa-droplet"></i> Optimize Nem Seviyesi
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-cyan-500/30"></div>
+        </div>
+
+        <!-- Kart 3: Toprak Tuzluluğu (EC) -->
+        <div class="bg-[#1E293B]/60 p-4 rounded-xl border border-slate-800 relative overflow-hidden">
+            <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Toprak Tuzluluk (EC)</span>
+            <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl md:text-3xl font-bold text-amber-400 font-mono">1.18</span>
+                <span class="text-xs text-slate-500">mS/cm</span>
+            </div>
+            <div class="mt-2 text-[11px] text-amber-400 flex items-center gap-1">
+                <i class="fa-solid fa-bolt"></i> Gübre Dozajı Dengede
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-amber-500/30"></div>
+        </div>
+
+        <!-- Kart 4: Hava ve Don Takibi -->
+        <div class="bg-[#1E293B]/60 p-4 rounded-xl border border-slate-800 relative overflow-hidden">
+            <span class="text-[10px] text-slate-400 uppercase tracking-wider block">Hava Sıcaklığı / Nem</span>
+            <div class="flex items-baseline gap-2 mt-2">
+                <span class="text-2xl md:text-3xl font-bold text-white font-mono">24.5°C</span>
+                <span class="text-xs text-slate-500">%52 Nem</span>
+            </div>
+            <div class="mt-2 text-[11px] text-emerald-400 flex items-center gap-1">
+                <i class="fa-solid fa-shield-halved"></i> Don Riski Yok (Eşik: 0°C)
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 h-1 bg-blue-500/30"></div>
+        </div>
+
+    </div>
+
+    <!-- Alt Alan: Aktif Sektörler ve Geri Bildirim Aksiyonları -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Sektör Durumları (Tablo Görünümü) -->
+        <div class="lg:col-span-2 bg-[#1E293B]/40 p-4 rounded-xl border border-slate-800">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+                <span>Arazi Sektör Yönetimi (250 Dönüm)</span>
+                <span class="text-[10px] text-slate-500 lowercase font-normal">Toplam: 12 sektör</span>
+            </h4>
+            <div class="space-y-2.5">
+                <!-- Sektör 1 -->
+                <div class="flex justify-between items-center text-xs bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/60">
+                    <span class="text-white font-medium">Sektör 01 (Kuzey Parsel)</span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-slate-400 font-mono">Debi: 14.8 m³/h</span>
+                        <span class="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 text-[10px] font-bold">Açık / Sulanıyor</span>
+                    </div>
+                </div>
+                <!-- Sektör 2 -->
+                <div class="flex justify-between items-center text-xs bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/60">
+                    <span class="text-white font-medium">Sektör 02 (Merkez Parsel)</span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-slate-400 font-mono">Debi: 15.1 m³/h</span>
+                        <span class="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 text-[10px] font-bold">Açık / Gübreleniyor</span>
+                    </div>
+                </div>
+                <!-- Sektör 3 -->
+                <div class="flex justify-between items-center text-xs bg-slate-900/40 p-2.5 rounded-lg border border-slate-800/60">
+                    <span class="text-white font-medium">Sektör 03 (Güney Giriş)</span>
+                    <div class="flex items-center gap-4">
+                        <span class="text-slate-500 font-mono">Debi: 0.0 m³/h</span>
+                        <span class="bg-slate-800 text-slate-400 px-2 py-0.5 rounded border border-slate-700 text-[10px]">Kapalı / Nem Stabil</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Canlı Otonom Geribildirim Günlüğü (Log) -->
+        <div class="bg-[#1E293B]/40 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+            <div>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-brain text-purple-400 mr-1"></i> Otonom Karar Logu
+                </h4>
+                <div class="space-y-2 font-mono text-[11px]">
+                    <div class="text-slate-400">
+                        <span class="text-cyan-500">[12:45]</span> Sektör 02 nem oranı düşüş eğiliminde.
+                    </div>
+                    <div class="text-purple-400">
+                        <span class="text-cyan-500">[12:46]</span> Reçete hesaplandı: pH hedefi 4.80.
+                    </div>
+                    <div class="text-emerald-400">
+                        <span class="text-cyan-500">[12:46]</span> LoRaWAN Vana 02 tetiklendi. Asit/Gübre pompaları aktif.
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tasarruf Özeti -->
+            <div class="mt-4 pt-3 border-t border-slate-800/60 flex justify-between items-center bg-emerald-950/20 p-2 rounded-lg border border-emerald-900/30">
+                <span class="text-[10px] uppercase font-bold text-emerald-400">Bu Ayki Su Tasarrufu:</span>
+                <span class="text-xs font-bold text-white font-mono">%38.5</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+        </div>
+    </section>
+
+    <section class="gradient-bg text-white py-16 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold">Geleceğin Tarım Teknolojisi ile Bugün Tanışın</h2>
+            <p class="text-gray-300 mt-4">Arazinizin yapısına özel ücretsiz bir teknoloji ve fizibilite raporu hazırlamamızı ister misiniz? Mühendis ekibimizle hemen bir toplantı planlayın.</p>
+            <div class="mt-8 flex justify-center gap-4">
+                <!-- Güncellenen WhatsApp Bağlantılı Mühendise Sorun Butonu -->
+            <a href="https://wa.me/908505322751?text=Merhaba,%20yaban%20mersini%20arazimiz%20i%C3%A7in%20geli%C5%9Ftirdi%C4%9Finiz%20IoT%20ve%20otomasyon%20sistemleri%20hakk%C4%B1nda%20teknik%20bilgi%20almak%20istiyoruz." 
+               target="_blank" 
+               class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Mühendise Sorun
+            </a>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
